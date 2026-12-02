@@ -44,16 +44,19 @@ This survey contains 21 candidate items for a new measure of Artificial Intellig
 
 The items were informed from a qualitative study [@callari2025meaningful]. At the end of the survey you will be provided a personalized report from the 21--item scale, however, the final validated measure will most likely consist of fewer items (your responses will help us refine the 21--items).
 
+For all items, please indicate your level of agreement using the following rating scale:  
+
++ Strongly Disagree  
++ Disagree  
++ Neither Agree nor Disagree  
++ Agree, or  
++ Strongly Agree
+
 ```{r}
 sd_question(
-  type   = "matrix",
+  type   = "mc",
   id     = "ES1",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "I primarily use AI tools to complete routine or administrative tasks more efficiently" = "ES_1",
-    "I reserve AI for tasks that demand little mental effort"          = "ES_2",
-    "I prefer to keep final judgment and decision-making clearly in my own hands when using AI" = "ES_3"
-    ),
+  label  = "I primarily use AI tools to complete routine or administrative tasks more efficiently",
   option = c(
     "Strongly Disagree" = "1",
     "Disagree"          = "2",
@@ -62,18 +65,76 @@ sd_question(
     "Strongly Agree"   = "5"
   )
 )
-```
 
-```{r}
 sd_question(
-  type   = "matrix",
+  type   = "mc",
   id     = "ES2",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "I am cautious about relying too heavily on AI-generated outputs" = "ES_4",
-    "Using AI tools gives me more time to connect with colleagues" = "ES_5",
-    "I am confident in my ability to construct useful AI prompts" = "ES_6"
-  ),
+  label  = "I reserve AI for tasks that demand little mental effort",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "ES3",
+  label  = "I prefer to keep final judgment and decision-making clearly in my own hands when using AI",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "ES4",
+  label  = "I am cautious about relying too heavily on AI-generated outputs",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "ES5",
+  label  = "Using AI tools gives me more time to connect with colleagues",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "ES6",
+  label  = "I am confident in my ability to construct useful AI prompts",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "ES7",
+  label  = "AI effectively condenses complex information into actionable summaries for me",
   option = c(
     "Strongly Disagree" = "1",
     "Disagree"          = "2",
@@ -86,34 +147,87 @@ sd_question(
 
 ```{r}
 sd_question(
-  type   = "matrix",
-  id     = "ESPI",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "AI effectively condenses complex information into actionable summaries for me" = "ES_7",
-    "I use AI tools as a competent assistant that helps me develop ideas or organize my thinking" = "PI_1",
-    "I use AI to help me approach tasks I might not have had enough time or knowledge to complete on my own"          = "PI_2"
-  ),
-  option = c(
-    "Strongly Disagree" = "1",
-    "Disagree"          = "2",
-    "Neither Agree nor Disagree"  = "3",
-    "Agree"            = "4",
-    "Strongly Agree"   = "5"
-  )
-)
-```
-
-```{r}
-sd_question(
-  type   = "matrix",
+  type   = "mc",
   id     = "PI1",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "I see prompting AI as a useful skill that improves with practice" = "PI_3",
-    "AI helps me become more productive by helping me start, structure, or improve my work" = "PI_4",
-    "AI offers valuable guidance on complex or unfamiliar topics" = "PI_5"
-    ),
+  label  = "I use AI tools as a competent assistant that helps me develop ideas or organize my thinking",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI2",
+  label  = "I use AI to help me approach tasks I might not have had enough time or knowledge to complete on my own",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI3",
+  label  = "I see prompting AI as a useful skill that improves with practice",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI4",
+  label  = "AI helps me become more productive by helping me start, structure, or improve my work",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI5",
+  label  = "AI offers valuable guidance on complex or unfamiliar topics",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI6",
+  label  = "My decision making is aided by AI",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "PI7",
+  label  = "AI-generated suggestions broaden the range of options I consider for creative projects",
   option = c(
     "Strongly Disagree" = "1",
     "Disagree"          = "2",
@@ -124,36 +238,12 @@ sd_question(
 )
 ```
 
-```{r}
-sd_question(
-  type   = "matrix",
-  id     = "PICO",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "My decision making is aided by AI" = "PI_6",
-    "AI-generated suggestions broaden the range of options I consider for creative projects" = "PI_7",
-    "I rely on AI to maintain reliable exchanges, much like a seasoned confidant in complex discussions" = "CO_1"
-  ),
-  option = c(
-    "Strongly Disagree" = "1",
-    "Disagree"          = "2",
-    "Neither Agree nor Disagree"  = "3",
-    "Agree"            = "4",
-    "Strongly Agree"   = "5"
-  )
-)
-```
 
 ```{r}
 sd_question(
-  type   = "matrix",
+  type   = "mc",
   id     = "CO1",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "In my view, AI functions as a reliable contributor, much like a dependable team member" = "CO_2",
-    "AI helps me deepen my analysis rather than simply complete tasks faster" = "CO_3",
-    "My ability to think strategically is enhanced with AI" = "CO_4"
-  ),
+  label  = "I rely on AI to maintain reliable exchanges, much like a seasoned confidant in complex discussions",
   option = c(
     "Strongly Disagree" = "1",
     "Disagree"          = "2",
@@ -162,26 +252,83 @@ sd_question(
     "Strongly Agree"   = "5"
   )
 )
-```
 
-```{r}
 sd_question(
-  type   = "matrix",
+  type   = "mc",
   id     = "CO2",
-  label  = "Please indicate your agreement with the following statements.",
-  row    = c(
-    "I use AI to test, refine, or strengthen my professional judgment" = "CO_5",
-    "My employer has done a good job with integrating AI tools into our workflows" = "CO_6",
-    "Continuous workplace learning to adapt to changing skill requirements is essential in our evolving AI landscape" = "CO_7"
-  ),
+  label  = "In my view, AI functions as a reliable contributor, much like a dependable team member",
   option = c(
     "Strongly Disagree" = "1",
     "Disagree"          = "2",
     "Neither Agree nor Disagree"  = "3",
     "Agree"            = "4",
     "Strongly Agree"   = "5"
-  ),
-  matrix_question_width = "30%"  # smaller=more space for options
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "CO3",
+  label  = "AI helps me deepen my analysis rather than simply complete tasks faster",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "CO4",
+  label  = "My ability to think strategically is enhanced with AI",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "CO5",
+  label  = "I use AI to test, refine, or strengthen my professional judgment",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "CO6",
+  label  = "My employer has done a good job with integrating AI tools into our workflows",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
+)
+
+sd_question(
+  type   = "mc",
+  id     = "CO7",
+  label  = "Continuous workplace learning to adapt to changing skill requirements is essential in our evolving AI landscape",
+  option = c(
+    "Strongly Disagree" = "1",
+    "Disagree"          = "2",
+    "Neither Agree nor Disagree"  = "3",
+    "Agree"            = "4",
+    "Strongly Agree"   = "5"
+  )
 )
 ```
 
@@ -368,6 +515,14 @@ sd_nav(page_next = "page3", label_next = "Feedback")
 ```
 
 --- page3
+
+@callari2025meaningful, using qualitative methods, proposed that there are 3 different AI adopter "types": 
+
++ Efficiency--Seekers: view AI as a task--assistance tool
++ Pragmatic Integrators: view AI as a smarter assistant  
++ Collaborative Optimisers: consider AI an expert--like teammate
+
+Preliminary data analysis, however, suggests that perhaps "AI adopter type" is better conceptualized as a *continuum* rather than categorically distinct typologies. Your responses will help us further explore this key question (are there different *types* or is it more accurately conceptualized as a *continuum*).
 
 ```{r}
 sd_question(

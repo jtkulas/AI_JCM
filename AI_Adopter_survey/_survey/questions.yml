@@ -2,42 +2,9 @@
 # Question structure extracted from survey.html
 ES1:
   index: 1
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    I primarily use AI tools to complete routine or administrative tasks more efficiently: ES_1
-    I reserve AI for tasks that demand little mental effort: ES_2
-    I prefer to keep final judgment and decision-making clearly in my own hands when using AI: ES_3
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ES1_ES_1:
-  index: 2
   type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ES1_ES_2:
-  index: 3
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ES1_ES_3:
-  index: 4
-  type: mc
-  label: []
+  label: I primarily use AI tools to complete routine or administrative tasks more
+    efficiently
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -45,87 +12,61 @@ ES1_ES_3:
     Agree: '4'
     Strongly Agree: '5'
 ES2:
-  index: 5
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    I am cautious about relying too heavily on AI-generated outputs: ES_4
-    Using AI tools gives me more time to connect with colleagues: ES_5
-    I am confident in my ability to construct useful AI prompts: ES_6
+  index: 2
+  type: mc
+  label: I reserve AI for tasks that demand little mental effort
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-ES2_ES_4:
+ES3:
+  index: 3
+  type: mc
+  label: I prefer to keep final judgment and decision-making clearly in my own hands
+    when using AI
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+ES4:
+  index: 4
+  type: mc
+  label: I am cautious about relying too heavily on AI-generated outputs
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+ES5:
+  index: 5
+  type: mc
+  label: Using AI tools gives me more time to connect with colleagues
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+ES6:
   index: 6
   type: mc
-  label: []
+  label: I am confident in my ability to construct useful AI prompts
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-ES2_ES_5:
+ES7:
   index: 7
   type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ES2_ES_6:
-  index: 8
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ESPI:
-  index: 9
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    AI effectively condenses complex information into actionable summaries for me: ES_7
-    I use AI tools as a competent assistant that helps me develop ideas or organize my thinking: PI_1
-    I use AI to help me approach tasks I might not have had enough time or knowledge to complete on my own: PI_2
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ESPI_ES_7:
-  index: 10
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ESPI_PI_1:
-  index: 11
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-ESPI_PI_2:
-  index: 12
-  type: mc
-  label: []
+  label: AI effectively condenses complex information into actionable summaries for
+    me
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -133,87 +74,73 @@ ESPI_PI_2:
     Agree: '4'
     Strongly Agree: '5'
 PI1:
-  index: 13
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    I see prompting AI as a useful skill that improves with practice: PI_3
-    AI helps me become more productive by helping me start, structure, or improve my work: PI_4
-    AI offers valuable guidance on complex or unfamiliar topics: PI_5
+  index: 8
+  type: mc
+  label: I use AI tools as a competent assistant that helps me develop ideas or organize
+    my thinking
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-PI1_PI_3:
+PI2:
+  index: 9
+  type: mc
+  label: I use AI to help me approach tasks I might not have had enough time or knowledge
+    to complete on my own
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+PI3:
+  index: 10
+  type: mc
+  label: I see prompting AI as a useful skill that improves with practice
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+PI4:
+  index: 11
+  type: mc
+  label: AI helps me become more productive by helping me start, structure, or improve
+    my work
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+PI5:
+  index: 12
+  type: mc
+  label: AI offers valuable guidance on complex or unfamiliar topics
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+PI6:
+  index: 13
+  type: mc
+  label: My decision making is aided by AI
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+PI7:
   index: 14
   type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PI1_PI_4:
-  index: 15
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PI1_PI_5:
-  index: 16
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PICO:
-  index: 17
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    My decision making is aided by AI: PI_6
-    AI-generated suggestions broaden the range of options I consider for creative projects: PI_7
-    I rely on AI to maintain reliable exchanges, much like a seasoned confidant in complex discussions: CO_1
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PICO_PI_6:
-  index: 18
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PICO_PI_7:
-  index: 19
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-PICO_CO_1:
-  index: 20
-  type: mc
-  label: []
+  label: AI-generated suggestions broaden the range of options I consider for creative
+    projects
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -221,43 +148,10 @@ PICO_CO_1:
     Agree: '4'
     Strongly Agree: '5'
 CO1:
-  index: 21
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    In my view, AI functions as a reliable contributor, much like a dependable team member: CO_2
-    AI helps me deepen my analysis rather than simply complete tasks faster: CO_3
-    My ability to think strategically is enhanced with AI: CO_4
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-CO1_CO_2:
-  index: 22
+  index: 15
   type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-CO1_CO_3:
-  index: 23
-  type: mc
-  label: []
-  options:
-    Strongly Disagree: '1'
-    Disagree: '2'
-    Neither Agree nor Disagree: '3'
-    Agree: '4'
-    Strongly Agree: '5'
-CO1_CO_4:
-  index: 24
-  type: mc
-  label: []
+  label: I rely on AI to maintain reliable exchanges, much like a seasoned confidant
+    in complex discussions
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -265,43 +159,61 @@ CO1_CO_4:
     Agree: '4'
     Strongly Agree: '5'
 CO2:
-  index: 25
-  type: matrix
-  label: Please indicate your agreement with the following statements.
-  row:
-    I use AI to test, refine, or strengthen my professional judgment: CO_5
-    My employer has done a good job with integrating AI tools into our workflows: CO_6
-    Continuous workplace learning to adapt to changing skill requirements is essential in our evolving AI landscape: CO_7
+  index: 16
+  type: mc
+  label: In my view, AI functions as a reliable contributor, much like a dependable
+    team member
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-CO2_CO_5:
-  index: 26
+CO3:
+  index: 17
   type: mc
-  label: []
+  label: AI helps me deepen my analysis rather than simply complete tasks faster
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-CO2_CO_6:
-  index: 27
+CO4:
+  index: 18
   type: mc
-  label: []
+  label: My ability to think strategically is enhanced with AI
   options:
     Strongly Disagree: '1'
     Disagree: '2'
     Neither Agree nor Disagree: '3'
     Agree: '4'
     Strongly Agree: '5'
-CO2_CO_7:
-  index: 28
+CO5:
+  index: 19
   type: mc
-  label: []
+  label: I use AI to test, refine, or strengthen my professional judgment
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+CO6:
+  index: 20
+  type: mc
+  label: My employer has done a good job with integrating AI tools into our workflows
+  options:
+    Strongly Disagree: '1'
+    Disagree: '2'
+    Neither Agree nor Disagree: '3'
+    Agree: '4'
+    Strongly Agree: '5'
+CO7:
+  index: 21
+  type: mc
+  label: Continuous workplace learning to adapt to changing skill requirements is
+    essential in our evolving AI landscape
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -309,7 +221,7 @@ CO2_CO_7:
     Agree: '4'
     Strongly Agree: '5'
 industry:
-  index: 29
+  index: 22
   type: select
   label: What is the best descriptor for your primary work industry?
   options:
@@ -335,11 +247,11 @@ industry:
     Public Administration: '92'
     Prefer not to say: no_response
 jobtitle:
-  index: 30
+  index: 23
   type: text
   label: 'What is the title for your primary job:'
 gender:
-  index: 31
+  index: 24
   type: select
   label: Which gender do you most closely identify with?
   options:
@@ -348,11 +260,11 @@ gender:
     Other: other
     Prefer not to say: no_response
 gender_other:
-  index: 32
+  index: 25
   type: text
   label: How do you identify?
 race:
-  index: 33
+  index: 26
   type: mc_multiple
   label: Which race/ethnic group do you most closely identify?
   options:
@@ -365,14 +277,14 @@ race:
     Other: other
     Prefer not to say: no_response
 latina:
-  index: 34
+  index: 27
   type: mc
   label: Do you self-identify as Latino/Latina?
   options:
     'Yes': 'yes'
     'No': 'no'
 age:
-  index: 35
+  index: 28
   type: select
   label: What is your age?
   options:
@@ -460,7 +372,7 @@ age:
     '99': '99'
     '100': '100'
 employment:
-  index: 36
+  index: 29
   type: mc
   label: What is your current employment status?
   options:
@@ -470,7 +382,7 @@ employment:
     Laid off/furlough: furlough
     Self-employed/entrepeneur: entre
 education:
-  index: 37
+  index: 30
   type: select
   label: What is the highest level of school you have completed or the highest degree
     you have received?
@@ -485,7 +397,7 @@ education:
     Professional degree (JD, MD): prof
     Prefer not to say: no_response
 household1:
-  index: 38
+  index: 31
   type: slider_numeric
   label: Including yourself, how many people permanently live in your household?
   default: 5.5
@@ -501,7 +413,7 @@ household1:
     '9': 9.0
     '10': 10.0
 household2:
-  index: 39
+  index: 32
   type: slider_numeric
   label: How many children under the age of 18 currently live in your household?
   default: 5.0
@@ -518,11 +430,11 @@ household2:
     '9': 9.0
     '10': 10.0
 income:
-  index: 40
+  index: 33
   type: text
   label: What is your household income?
 feedback:
-  index: 41
+  index: 34
   type: text
   label: 'Any feedback you’d like to provide the assessment developers:'
 
