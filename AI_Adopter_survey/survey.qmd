@@ -53,6 +53,12 @@ For all items, please indicate your level of agreement using the following ratin
 + Strongly Agree
 
 ```{r}
+sd_nav(page_next = "ES", label_next = "Start the Survey")
+```
+
+--- ES
+
+```{r}
 sd_question(
   type   = "mc",
   id     = "ES1",
@@ -144,6 +150,12 @@ sd_question(
   )
 )
 ```
+
+```{r}
+sd_nav(page_next = "PI", label_next = "Next 7 Questions")
+```
+
+--- PI
 
 ```{r}
 sd_question(
@@ -238,6 +250,11 @@ sd_question(
 )
 ```
 
+```{r}
+sd_nav(page_next = "CO", label_next = "Last 7 Focal Questions")
+```
+
+--- CO
 
 ```{r}
 sd_question(
@@ -344,7 +361,7 @@ Demographic responses will help us develop norms (comparative distributions agai
 sd_question(
   type  = 'select',
   id    = 'industry',
-  label = "What is the [best descriptor](https://www.census.gov/programs-surveys/economic-census/year/2022/guidance/understanding-naics.html) for your primary work industry?",
+  label = "What is the [best descriptor](https://www.census.gov/programs-surveys/economic-census/year/2022/guidance/understanding-naics.html){target='_blank'} for your primary work industry?",
   option = c(
     "Agriculture, Forestry, Fishing & Hunting" = "11",
     "Mining, Quarrying, and Oil & Gas Extraction" = "21",
@@ -486,28 +503,69 @@ sd_question(
 
 ```{r}
 sd_question(
-  type = "slider_numeric", 
+  type = "select", 
   id = 'household1',  
   label = 'Including yourself, how many people permanently live in your household?', 
-  option = seq(1, 10, 1)
-)
+  option = c(
+    "1" = "1",
+    "2" = "2",
+    "3" = "3",
+    "4" = "4",
+    "5" = "5",
+    "6" = "6",
+    "7" = "7",
+    "8" = "8",
+    "9" = "9", 
+    "10" = "10", 
+    "Prefer not to say"  = "no_response"
+))
 ```
 
 ```{r}
 sd_question(
-  type = "slider_numeric", 
+  type = "select", 
   id = 'household2',  
   label = 'How many children under the age of 18 currently live in your household?', 
-  option = seq(0, 10, 1)
-)
+  option = c(
+    "0" = "0",
+    "1" = "1",
+    "2" = "2",
+    "3" = "3",
+    "4" = "4",
+    "5" = "5",
+    "6" = "6",
+    "7" = "7",
+    "8" = "8",
+    "9" = "9", 
+    "10" = "10", 
+    "11+" = "11",
+    "Prefer not to say"  = "no_response"
+))
 ```
 
 ```{r}
 sd_question(
-  type  = 'numeric',
+  type  = 'select',
   id    = 'income',
-  label = "What is your household income?"
-)
+  label = "What is your household income?",
+  option = c(
+"Less than $10,000" = "1",
+"$10,000 to $14,999" = "2",
+"$15,000 to $19,999" = "3",
+"$20,000 to $24,999" = "4",
+"$25,000 to $29,999" = "5",
+"$30,000 to $34,999" = "6",
+"$35,000 to $39,999" = "7",
+"$40,000 to $44,999" = "8",
+"$45,000 to $49,999" = "9",
+"$50,000 to $59,999" = "10",
+"$60,000 to $74,999" = "11",
+"$75,000 to $99,999" = "12",
+"$100,000 to $124,999" = "13",
+"$125,000 to $149,999" = "14",
+"$150,000 to $199,999" = "15",
+"$200,000 or more" = "16"
+))
 ```
 
 ```{r}
@@ -531,6 +589,11 @@ sd_question(
   label = "Any feedback you'd like to provide the assessment developers:"
 )
 ```
+
+## Source reference
+
+::: {#refs}
+:::
 
 --- end
 
@@ -561,12 +624,7 @@ document.getElementById("copyLinkBtn").addEventListener("click", function () {
 });
 </script>
 
-![](https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2sxZ2ZsaWRqcDdqdjM5NWl0ZTI1OXYzeGgzZWV0bHAzZjdrYmdrMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1QffP8E6nk4gKYZO5S/giphy.gif)
-
-## Source reference
-
-::: {#refs}
-:::
+![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3gxN2xxenp4dmZnaGJuaWw2Mjg1amVjZm0xMnRteWF4eDZzeDZhbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PGSnPf27XvtTXGTKIG/giphy.gif)
 
 ```{r}
 sd_close()
