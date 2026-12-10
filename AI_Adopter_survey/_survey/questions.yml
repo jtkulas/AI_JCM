@@ -5,8 +5,6 @@ ES1:
   type: mc
   label: I primarily use AI tools to complete routine or administrative tasks more
     efficiently
-  label_html: I primarily use AI tools to complete routine or administrative tasks
-    more efficiently
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -17,7 +15,6 @@ ES2:
   index: 2
   type: mc
   label: I reserve AI for tasks that demand little mental effort
-  label_html: I reserve AI for tasks that demand little mental effort
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -29,8 +26,6 @@ ES3:
   type: mc
   label: I prefer to keep final judgment and decision-making clearly in my own hands
     when using AI
-  label_html: I prefer to keep final judgment and decision-making clearly in my own
-    hands when using AI
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -41,7 +36,6 @@ ES4:
   index: 4
   type: mc
   label: I am cautious about relying too heavily on AI-generated outputs
-  label_html: I am cautious about relying too heavily on AI-generated outputs
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -52,7 +46,6 @@ ES5:
   index: 5
   type: mc
   label: Using AI tools gives me more time to connect with colleagues
-  label_html: Using AI tools gives me more time to connect with colleagues
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -63,7 +56,6 @@ ES6:
   index: 6
   type: mc
   label: I am confident in my ability to construct useful AI prompts
-  label_html: I am confident in my ability to construct useful AI prompts
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -75,8 +67,6 @@ ES7:
   type: mc
   label: AI effectively condenses complex information into actionable summaries for
     me
-  label_html: AI effectively condenses complex information into actionable summaries
-    for me
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -88,8 +78,6 @@ PI1:
   type: mc
   label: I use AI tools as a competent assistant that helps me develop ideas or organize
     my thinking
-  label_html: I use AI tools as a competent assistant that helps me develop ideas
-    or organize my thinking
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -101,8 +89,6 @@ PI2:
   type: mc
   label: I use AI to help me approach tasks I might not have had enough time or knowledge
     to complete on my own
-  label_html: I use AI to help me approach tasks I might not have had enough time
-    or knowledge to complete on my own
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -113,7 +99,6 @@ PI3:
   index: 10
   type: mc
   label: I see prompting AI as a useful skill that improves with practice
-  label_html: I see prompting AI as a useful skill that improves with practice
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -125,8 +110,6 @@ PI4:
   type: mc
   label: AI helps me become more productive by helping me start, structure, or improve
     my work
-  label_html: AI helps me become more productive by helping me start, structure, or
-    improve my work
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -137,7 +120,6 @@ PI5:
   index: 12
   type: mc
   label: AI offers valuable guidance on complex or unfamiliar topics
-  label_html: AI offers valuable guidance on complex or unfamiliar topics
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -148,7 +130,6 @@ PI6:
   index: 13
   type: mc
   label: My decision making is aided by AI
-  label_html: My decision making is aided by AI
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -160,8 +141,6 @@ PI7:
   type: mc
   label: AI-generated suggestions broaden the range of options I consider for creative
     projects
-  label_html: AI-generated suggestions broaden the range of options I consider for
-    creative projects
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -172,8 +151,6 @@ CO1:
   index: 15
   type: mc
   label: I rely on AI to maintain reliable exchanges, much like a seasoned confidant
-    in complex discussions
-  label_html: I rely on AI to maintain reliable exchanges, much like a seasoned confidant
     in complex discussions
   options:
     Strongly Disagree: '1'
@@ -186,8 +163,6 @@ CO2:
   type: mc
   label: In my view, AI functions as a reliable contributor, much like a dependable
     team member
-  label_html: In my view, AI functions as a reliable contributor, much like a dependable
-    team member
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -198,7 +173,6 @@ CO3:
   index: 17
   type: mc
   label: AI helps me deepen my analysis rather than simply complete tasks faster
-  label_html: AI helps me deepen my analysis rather than simply complete tasks faster
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -209,7 +183,6 @@ CO4:
   index: 18
   type: mc
   label: My ability to think strategically is enhanced with AI
-  label_html: My ability to think strategically is enhanced with AI
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -220,7 +193,6 @@ CO5:
   index: 19
   type: mc
   label: I use AI to test, refine, or strengthen my professional judgment
-  label_html: I use AI to test, refine, or strengthen my professional judgment
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -231,7 +203,6 @@ CO6:
   index: 20
   type: mc
   label: My employer has done a good job with integrating AI tools into our workflows
-  label_html: My employer has done a good job with integrating AI tools into our workflows
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -243,8 +214,6 @@ CO7:
   type: mc
   label: Continuous workplace learning to adapt to changing skill requirements is
     essential in our evolving AI landscape
-  label_html: Continuous workplace learning to adapt to changing skill requirements
-    is essential in our evolving AI landscape
   options:
     Strongly Disagree: '1'
     Disagree: '2'
@@ -255,8 +224,6 @@ industry:
   index: 22
   type: select
   label: What is the best descriptor for your primary work industry?
-  label_html: What is the <a href="https://www.census.gov/programs-surveys/economic-census/year/2022/guidance/understanding-naics.html"
-    target="’_blank’">best descriptor</a> for your primary work industry?
   options:
     Agriculture, Forestry, Fishing & Hunting: '11'
     Mining, Quarrying, and Oil & Gas Extraction: '21'
@@ -283,12 +250,10 @@ jobtitle:
   index: 23
   type: text
   label: 'What is the title for your primary job:'
-  label_html: 'What is the title for your primary job:'
 gender:
   index: 24
   type: select
   label: Which gender do you most closely identify with?
-  label_html: Which gender do you most closely identify with?
   options:
     Male: male
     Female: female
@@ -298,12 +263,10 @@ gender_other:
   index: 25
   type: text
   label: How do you identify?
-  label_html: How do you identify?
 race:
   index: 26
   type: mc_multiple
   label: Which race/ethnic group do you most closely identify?
-  label_html: Which race/ethnic group do you most closely identify?
   options:
     White (e.g.., German, Irish, English): white
     Black or African American (e.g.., Jamaican, Haitian, Nigerian): black
@@ -317,7 +280,6 @@ latina:
   index: 27
   type: mc
   label: Do you self-identify as Latino/Latina?
-  label_html: Do you self-identify as Latino/Latina?
   options:
     'Yes': 'yes'
     'No': 'no'
@@ -325,7 +287,6 @@ age:
   index: 28
   type: select
   label: What is your age?
-  label_html: What is your age?
   options:
     '18': '18'
     '19': '19'
@@ -414,20 +375,18 @@ employment:
   index: 29
   type: mc
   label: What is your current employment status?
-  label_html: What is your current employment status?
   options:
     Full time: full
     Part time: part
     Contingent worker: contingent
-    Laid off/furlough: furlough
+    Laid off/furlough/unemployed: furlough
     Self-employed/entrepeneur: entre
+    Retired: retired
 education:
   index: 30
   type: select
   label: What is the highest level of school you have completed or the highest degree
     you have received?
-  label_html: What is the highest level of school you have completed or the highest
-    degree you have received?
   options:
     Did not attend high school: hs_no
     High school graduate or equivalency: hs_grad
@@ -442,7 +401,6 @@ household1:
   index: 31
   type: select
   label: Including yourself, how many people permanently live in your household?
-  label_html: Including yourself, how many people permanently live in your household?
   options:
     '1': '1'
     '2': '2'
@@ -454,12 +412,12 @@ household1:
     '8': '8'
     '9': '9'
     '10': '10'
+    11+: '11'
     Prefer not to say: no_response
 household2:
   index: 32
   type: select
   label: How many children under the age of 18 currently live in your household?
-  label_html: How many children under the age of 18 currently live in your household?
   options:
     '0': '0'
     '1': '1'
@@ -478,7 +436,6 @@ income:
   index: 33
   type: select
   label: What is your household income?
-  label_html: What is your household income?
   options:
     Less than $10,000: '1'
     $10,000 to $14,999: '2'
@@ -496,9 +453,16 @@ income:
     $125,000 to $149,999: '14'
     $150,000 to $199,999: '15'
     $200,000 or more: '16'
-feedback:
+income2:
   index: 34
+  type: select
+  label: Are you the primary earner in your household?
+  options:
+    'Yes': 'yes'
+    'No': 'no'
+    Prefer not to say: no_response
+feedback:
+  index: 35
   type: text
   label: 'Any feedback you’d like to provide the assessment developers:'
-  label_html: 'Any feedback you’d like to provide the assessment developers:'
 

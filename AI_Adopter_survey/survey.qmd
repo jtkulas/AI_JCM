@@ -475,8 +475,9 @@ sd_question(
     "Full time" = "full",
     "Part time"      = "part",
     "Contingent worker" = "contingent",
-    "Laid off/furlough"      = "furlough",    
-    "Self-employed/entrepeneur"      = "entre"
+    "Laid off/furlough/unemployed"      = "furlough",    
+    "Self-employed/entrepeneur"      = "entre",
+    "Retired"   = "retired"
   )
 )
 
@@ -517,8 +518,10 @@ sd_question(
     "8" = "8",
     "9" = "9", 
     "10" = "10", 
+    "11+" = "11",
     "Prefer not to say"  = "no_response"
 ))
+
 ```
 
 ```{r}
@@ -566,6 +569,16 @@ sd_question(
 "$150,000 to $199,999" = "15",
 "$200,000 or more" = "16"
 ))
+
+sd_question(
+  type = "select", 
+  id = 'income2',  
+  label = 'Are you the primary earner in your household?', 
+  option = c(
+    "Yes" = "yes",
+    "No" = "no",
+    "Prefer not to say"  = "no_response"
+))
 ```
 
 ```{r}
@@ -576,9 +589,9 @@ sd_nav(page_next = "page3", label_next = "Feedback")
 
 @callari2025meaningful, using qualitative methods, proposed that there are 3 different AI adopter "types": 
 
-+ Efficiency--Seekers: view AI as a task--assistance tool
-+ Pragmatic Integrators: view AI as a smarter assistant  
-+ Collaborative Optimisers: consider AI an expert--like teammate
++ **Efficiency--Seekers**: view AI as a task--assistance tool
++ **Pragmatic Integrators**: view AI as a smarter assistant  
++ **Collaborative Optimisers**: consider AI an expert--like teammate
 
 Preliminary data analysis, however, suggests that perhaps "AI adopter type" is better conceptualized as a *continuum* rather than categorically distinct typologies. Your responses will help us further explore this key question (are there different *types* or is it more accurately conceptualized as a *continuum*).
 
@@ -605,7 +618,28 @@ If you would like more information about this project, you may contact one of th
 
 + [Alicia Stachowski](stachowskia@uwstout.edu)
 + [William Luse](wluse@laverne.edu)
-+ [John Kulas](mailto: jtkulas@ergreports.com)
++ [John Kulas](mailto: jtkulas@ergreports.com)  
++ [Diego Figueiras](mailto: dfigueiras@ets.org)
+
+## Your responses
+
+You are the FILL IN person who has responded. 
+
+You are a `r sd_output("age", type = "value")` year old `r sd_output("gender", type = "value")`.
+
+The amount of money you make is: `r sd_output("income", type = "value")`.
+
+::: {.panel-tabset}
+
+### AI Adopter Score (Continuum)
+
+Graph here with norms in background and person's score indicated.
+
+### AI Adopter Type (Category)
+
+Also can give 
+
+:::
 
 If you could forward the survey link to a few employed friends, it would help greatly:
 
