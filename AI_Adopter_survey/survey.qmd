@@ -623,6 +623,38 @@ If you would like more information about this project, you may contact one of th
 
 ## Your responses
 
+```{r}
+#| echo: false
+#| message: false
+#| error: false
+
+ES1 <- sd_output("ES1", type = "value") # These are coming in as a list of 3. Need to isolate the value
+ES2 <- sd_output("ES2", type = "value")
+ES3 <- sd_output("ES3", type = "value")
+ES4 <- sd_output("ES4", type = "value")
+ES5 <- sd_output("ES5", type = "value")
+ES6 <- sd_output("ES6", type = "value")
+ES7 <- sd_output("ES7", type = "value")
+PI1 <- sd_output("PI1", type = "value")
+PI2 <- sd_output("PI2", type = "value")
+PI3 <- sd_output("PI3", type = "value")
+PI4 <- sd_output("PI4", type = "value")
+PI5 <- sd_output("PI5", type = "value")
+PI6 <- sd_output("PI6", type = "value")
+PI7 <- sd_output("PI7", type = "value")
+CO1 <- sd_output("CO1", type = "value")
+CO2 <- sd_output("CO2", type = "value")
+CO3 <- sd_output("CO3", type = "value")
+CO4 <- sd_output("CO4", type = "value")
+CO5 <- sd_output("CO5", type = "value")
+CO6 <- sd_output("CO6", type = "value")
+CO7 <- sd_output("CO7", type = "value")
+
+ESscale <- mean(c(ES1, ES2, ES3, ES4, ES5, ES6, ES7), na.rm = TRUE)
+```
+
+You're AI efficiency-seeking scale score is `r ESscale`.
+
 You are the FILL IN person who has responded. 
 
 You are a `r sd_output("age", type = "value")` year old `r sd_output("gender", type = "value")`.
