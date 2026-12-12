@@ -38,6 +38,72 @@ server <- function(input, output, session) {
   # Define any conditional skip logic here (skip to page if a condition is true)
   sd_skip_if()
   
+  total_score <- sd_reactive("total_score", {
+    vals <- c(
+      sd_value("ES1"), 
+      sd_value("ES2"),
+      sd_value("ES3"),
+      sd_value("ES4"),
+      sd_value("ES5"),
+      sd_value("ES6"),
+      sd_value("ES7"),
+      sd_value("PI1"),
+      sd_value("PI2"),
+      sd_value("PI3"),
+      sd_value("PI4"),
+      sd_value("PI5"),
+      sd_value("PI6"),
+      sd_value("PI7"),
+      sd_value("CO1"),
+      sd_value("CO2"),
+      sd_value("CO3"),
+      sd_value("CO4"),
+      sd_value("CO5"),
+      sd_value("CO6"),
+      sd_value("CO7")
+    )
+    mean(vals, na.rm = TRUE)   # or use sum(..., na.rm = FALSE) if you prefer
+  })
+  
+  ES_score <- sd_reactive("ES_score", {
+    vals <- c(
+      sd_value("ES1"), 
+      sd_value("ES2"),
+      sd_value("ES3"),
+      sd_value("ES4"),
+      sd_value("ES5"),
+      sd_value("ES6"),
+      sd_value("ES7")
+    )
+    mean(vals, na.rm = TRUE)   # or use sum(..., na.rm = FALSE) if you prefer
+  })
+  
+  PI_score <- sd_reactive("PI_score", {
+    vals <- c(
+      sd_value("PI1"),
+      sd_value("PI2"),
+      sd_value("PI3"),
+      sd_value("PI4"),
+      sd_value("PI5"),
+      sd_value("PI6"),
+      sd_value("PI7")
+    )
+    mean(vals, na.rm = TRUE)   # or use sum(..., na.rm = FALSE) if you prefer
+  })
+  
+  CO_score <- sd_reactive("CO_score", {
+    vals <- c(
+      sd_value("CO1"),
+      sd_value("CO2"),
+      sd_value("CO3"),
+      sd_value("CO4"),
+      sd_value("CO5"),
+      sd_value("CO6"),
+      sd_value("CO7")
+    )
+    mean(vals, na.rm = TRUE)   # or use sum(..., na.rm = FALSE) if you prefer
+  })
+  
   #Limit the number of choices to 2, and if more, provide an error message
   sd_stop_if( length(sd_value("race")) > 2 ~ "Please select no more than 2 options on the race/ethnic group question." )
 #  sd_stop_if( sd_value("age") < 18 | ( sd_value("age") > 101) ~ "Please enter a value between 18 and 100 for the age variable." )
