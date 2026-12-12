@@ -623,6 +623,7 @@ If you would like more information about this project, you may contact one of th
 
 ## Your responses
 
+# Note - these work just fine unless there is missing data
 You are the FILL IN person who has responded. 
 
 You are a `r sd_output("age", type = "value")` year old `r sd_output("gender", type = "value")`.
