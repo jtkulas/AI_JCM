@@ -20,7 +20,28 @@ survey-settings:
   highlight-unanswered: yes
   highlight-color: blue
   capture-metadata: yes
-  required: ~
+  required:
+  - ES1
+  - ES2
+  - ES3
+  - ES4
+  - ES5
+  - ES6
+  - ES7
+  - PI1
+  - PI2
+  - PI3
+  - PI4
+  - PI5
+  - PI6
+  - PI7
+  - CO1
+  - CO2
+  - CO3
+  - CO4
+  - CO5
+  - CO6
+  - CO7
   shuffled: ~
   all-shuffled: no
 

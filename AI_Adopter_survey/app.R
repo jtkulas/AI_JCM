@@ -52,14 +52,15 @@ server <- function(input, output, session) {
   #######################################################
   #######################################################
   
-  total_score <- sd_reactive("total_score", {  
+  total_score <- sd_reactive("total_score", {
+    
+    needed <- c("ES1","ES2","ES3","ES4","ES5","ES6","ES7",
+                "PI1","PI2","PI3","PI4","PI5","PI6","PI7",
+                "CO1","CO2","CO3","CO4","CO5","CO6","CO7")
+    if (!all(sapply(needed, sd_is_answered))) return(NA_real_)
+    
     vals <- c(
-      sd_value("ES1"), sd_value("ES2"), sd_value("ES3"), sd_value("ES4"),
-      sd_value("ES5"), sd_value("ES6"), sd_value("ES7"),
-      sd_value("PI1"), sd_value("PI2"), sd_value("PI3"), sd_value("PI4"),
-      sd_value("PI5"), sd_value("PI6"), sd_value("PI7"),
-      sd_value("CO1"), sd_value("CO2"), sd_value("CO3"), sd_value("CO4"),
-      sd_value("CO5"), sd_value("CO6"), sd_value("CO7")
+      sd_value("ES1"), sd_value("ES2"), sd_value("ES3"), sd_value("ES4"), sd_value("ES5"), sd_value("ES6"), sd_value("ES7"), sd_value("PI1"), sd_value("PI2"), sd_value("PI3"), sd_value("PI4"), sd_value("PI5"), sd_value("PI6"), sd_value("PI7"), sd_value("CO1"), sd_value("CO2"), sd_value("CO3"), sd_value("CO4"), sd_value("CO5"), sd_value("CO6"), sd_value("CO7")
     )
     
     vals <- vapply(vals, function(x) {
@@ -133,6 +134,38 @@ server <- function(input, output, session) {
     }
   }, blank_na = FALSE) 
 
+  
+  # Normative scores
+  total_z <- sd_reactive("total_z", {
+    ztot <- total_score()
+    if (is.na(ztot)) return(NA_real_)
+    round(((((ztot - 3.304039)/.6813927)*15)+100),0)         
+  })
+  
+  
+  norms <- read.csv("norms.csv")[,-1]
+  norms$ES <- rowMeans(norms[1:7], na.rm=TRUE)  ## m=3.682412; s=.5434064
+  norms$PI <- rowMeans(norms[8:14], na.rm=TRUE)  ## m=3.356682; s=.9057051
+  norms$CO <- rowMeans(norms[15:21], na.rm=TRUE)  ## m=2.872888; s=.8503998
+  norms$total <- rowMeans(norms[1:21], na.rm=TRUE)  ## m=3.304039; s=.6813927
+  
+  library(ggridges)
+  library(ggplot2)
+  
+output$score_plot <- renderPlot({
+  ggplot(norms, aes(x=total)) +
+    geom_density(fill="#0b2f55", alpha = 0.5) +
+    geom_vline(xintercept = 2.75, linetype = "dotted", color="darkgray") +
+    geom_vline(xintercept = 4.25, linetype = "dotted", color="darkgray") + 
+    geom_vline(xintercept = total_score(), linetype = "solid", linewidth = 3, color="#F1F") + 
+    scale_x_continuous(breaks=c(1.5, 2.75, 4.25, 5.5), labels = c("low", "below average", "above average", "high"), limits=c(1,6)) +
+    labs(x="",y="") +
+    theme(   
+      axis.title.y = element_blank(),
+      axis.text.y = element_blank(),
+      axis.ticks.y = element_blank())
+})  
+  
   
   #Limit the number of choices to 2, and if more, provide an error message
   sd_stop_if( length(sd_value("race")) > 2 ~ "Please select no more than 2 options on the race/ethnic group question." )

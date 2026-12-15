@@ -20,8 +20,28 @@ survey-settings:
   highlight-unanswered: true
   highlight-color: blue
   capture-metadata: true
-  all-questions-required: false
-
+  required:
+    - ES1   ## because total score computation requirement - 12/15/26
+    - ES2
+    - ES3
+    - ES4
+    - ES5
+    - ES6
+    - ES7
+    - PI1
+    - PI2
+    - PI3
+    - PI4
+    - PI5
+    - PI6
+    - PI7
+    - CO1
+    - CO2
+    - CO3
+    - CO4
+    - CO5
+    - CO6
+    - CO7
 # Use this section to customize system messages
 system-messages:
   warning: Warning Message
@@ -57,6 +77,12 @@ For all items, please indicate your level of agreement using the following ratin
 + Neither Agree nor Disagree  
 + Agree, or  
 + Strongly Agree
+
+::: {.callout-note}
+
+You may experience some lag upon page submissions -- this is due to the real--time capturing and calculation of your personal scores (to be presented to you upon completion of the survey)
+
+:::
 
 ```{r}
 sd_nav(page_next = "ES", label_next = "Start the Survey")
@@ -363,6 +389,12 @@ sd_nav(page_next = "page2", label_next = "Demographics")
 
 Demographic responses will help us develop norms (comparative distributions against which future assessment takers' scores can be evaluated) and also provide description regarding the initial development and evaluation of this measure.
 
+::: {.callout-note}
+
+The 21 focal items of interest were "mandatory" -- the demographics are not (you may procede without answering some or all of the demographic items).
+
+:::
+
 ```{r}
 sd_question(
   type  = 'select',
@@ -601,14 +633,6 @@ sd_nav(page_next = "page3", label_next = "Feedback")
 
 Preliminary data analysis, however, suggests that perhaps "AI adopter type" is better conceptualized as a *continuum* rather than categorically distinct typologies. Your responses will help us further explore this key question (are there different *types* or is it more accurately conceptualized as a *continuum*).
 
-```{r}
-sd_question(
-  type  = "text",
-  id    = "feedback",
-  label = "Any feedback you'd like to provide the assessment developers:"
-)
-```
-
 ## Source reference
 
 ::: {#refs}
@@ -629,27 +653,24 @@ If you would like more information about this project, you may contact one of th
 
 ## Your responses
 
->"total_score" reading and reporting as ES, NOT as total (12/14/26)
-
 You are the FILL IN person who has responded. 
 
-You are a `r sd_output("age", type = "value")` year old `r sd_output("gender", type = "value")`.
-
-The amount of money you make is: `r sd_output("income", type = "value")`.
+You provided responses as a `r sd_output("age", type = "value")`--year old `r sd_output("gender", type = "value")`.
 
 ::: {.panel-tabset}
 
 ### AI Adopter Score (Continuum)
 
-Graph here with norms in background and person's score indicated. You're AI adopter aggregate scale score across 21 items is `r sd_output("total_score", type = "value")`.
+Your ***raw*** AI adopter scale score [conceptualized as a continuum]{.underline} across 21 items is `r sd_output("total_score", type = "value")`. 
+
+Comparative to a preliminary normative sample of 124 (primarily college students; ***μ = 100, σ = 15***), your AI adopter score is ***[`r sd_output("total_z", type = "value")`]{style="color:#F1F;"}*** (the pink vertical line represents YOUR summary responses across the 21 items).
 
 ```{r}
+#| echo: false
+#| 
+shiny::plotOutput("score_plot")
 
-norms <- read.csv("norms.csv")
-ES <- rowMeans(norms[1:6], na.rm=TRUE)
-hist(ES)
 ```
-
 
 ### AI Adopter Type (Category)
 
@@ -675,6 +696,14 @@ document.getElementById("copyLinkBtn").addEventListener("click", function () {
     .catch(() => alert("Could not copy — please copy manually:\n" + url));
 });
 </script>
+
+```{r}
+sd_question(
+  type  = "text",
+  id    = "feedback",
+  label = "Any feedback you'd like to provide the assessment developers:"
+)
+```
 
 ![](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3gxN2xxenp4dmZnaGJuaWw2Mjg1amVjZm0xMnRteWF4eDZzeDZhbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PGSnPf27XvtTXGTKIG/giphy.gif){fig-align="center"}
 
