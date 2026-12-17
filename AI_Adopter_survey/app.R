@@ -137,7 +137,7 @@ server <- function(input, output, session) {
   
   # Normative scores
   total_z <- sd_reactive("total_z", {
-    ztot <- total_score()
+    ztot <- as.numeric(total_score())  # Diego edit: added parenthesis
     if (is.na(ztot)) return(NA_real_)
     round(((((ztot - 3.304039)/.6813927)*15)+100),0)         
   })
@@ -157,7 +157,7 @@ output$score_plot <- renderPlot({
     geom_density(fill="#0b2f55", alpha = 0.5) +
     geom_vline(xintercept = 2.75, linetype = "dotted", color="darkgray") +
     geom_vline(xintercept = 4.25, linetype = "dotted", color="darkgray") + 
-    geom_vline(xintercept = total_score(), linetype = "solid", linewidth = 3, color="#F1F") + 
+    geom_vline(xintercept = as.numeric(total_score()), linetype = "solid", linewidth = 3, color="#F1F") +  # Diego edit: added parenthesis 
     scale_x_continuous(breaks=c(1.5, 2.75, 4.25, 5.5), labels = c("low", "below average", "above average", "high"), limits=c(1,6)) +
     labs(x="",y="") +
     theme(   
