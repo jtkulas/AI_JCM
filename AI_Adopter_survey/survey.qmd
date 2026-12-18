@@ -646,8 +646,8 @@ Thank you very much for your responses!
 
 If you would like more information about this project, you may contact one of the primary investigators:
 
-+ [Alicia Stachowski](stachowskia@uwstout.edu)
-+ [William Luse](wluse@laverne.edu)
++ [Alicia Stachowski](mailto: stachowskia@uwstout.edu)
++ [William Luse](mailto: wluse@laverne.edu)
 + [John Kulas](mailto: jtkulas@ergreports.com)  
 + [Diego Figueiras](mailto: dfigueiras@ets.org)
 

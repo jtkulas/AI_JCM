@@ -158,7 +158,7 @@ output$score_plot <- renderPlot({
     geom_vline(xintercept = 2.75, linetype = "dotted", color="darkgray") +
     geom_vline(xintercept = 4.25, linetype = "dotted", color="darkgray") + 
     geom_vline(xintercept = as.numeric(total_score()), linetype = "solid", linewidth = 3, color="#F1F") +  # Diego edit: added parenthesis 
-    scale_x_continuous(breaks=c(1.5, 2.75, 4.25, 5.5), labels = c("low", "below average", "above average", "high"), limits=c(1,6)) +
+    scale_x_continuous(breaks=c(1.5, 2.5, 3.5, 4.5), labels = c("low", "below average", "above average", "high"), limits=c(1,6)) +
     labs(x="",y="") +
     theme(   
       axis.title.y = element_blank(),
