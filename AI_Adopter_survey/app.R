@@ -38,22 +38,12 @@ server <- function(input, output, session) {
   # Define any conditional skip logic here (skip to page if a condition is true)
   sd_skip_if()
 
-  #######################################################
-  #######################################################
-  #######################################################
-  #######################################################
-#######################################################
-  ## "total_score" reading in as ES value (12/14/26)
-  ## missing ok
-  #######################################################
-  #######################################################
-  #######################################################
-  #######################################################
-  #######################################################
-  #######################################################
+  on_results_page <- function() {
+    identical(sd_value("current_page"), "end")
+  }
   
   total_score <- sd_reactive("total_score", {
-    
+    if (!on_results_page()) return(NA_real_)
     needed <- c("ES1","ES2","ES3","ES4","ES5","ES6","ES7",
                 "PI1","PI2","PI3","PI4","PI5","PI6","PI7",
                 "CO1","CO2","CO3","CO4","CO5","CO6","CO7")
@@ -76,7 +66,8 @@ server <- function(input, output, session) {
     }
   }, blank_na = FALSE)
 
-  ES_score <- sd_reactive("ES_score", {
+  ES_score <- sd_reactive("ES_score", {  
+    if (!on_results_page()) return(NA_real_)
     vals2 <- c(
       sd_value("ES1"), sd_value("ES2"), sd_value("ES3"), sd_value("ES4"),
       sd_value("ES5"), sd_value("ES6"), sd_value("ES7")
@@ -97,6 +88,7 @@ server <- function(input, output, session) {
   
         
   PI_score <- sd_reactive("PI_score", {
+    if (!on_results_page()) return(NA_real_)
     vals3 <- c(
       sd_value("PI1"), sd_value("PI2"), sd_value("PI3"), sd_value("PI4"),
       sd_value("PI5"), sd_value("PI6"), sd_value("PI7")
@@ -116,6 +108,7 @@ server <- function(input, output, session) {
   }, blank_na = FALSE)
   
   CO_score <- sd_reactive("CO_score", {
+    if (!on_results_page()) return(NA_real_)
     vals4 <- c(
       sd_value("CO1"), sd_value("CO2"), sd_value("CO3"), sd_value("CO4"),
       sd_value("CO5"), sd_value("CO6"), sd_value("CO7")
@@ -137,6 +130,7 @@ server <- function(input, output, session) {
   
   # Normative scores
   total_z <- sd_reactive("total_z", {
+    if (!on_results_page()) return(NA_real_)
     ztot <- as.numeric(total_score())  # Diego edit: added parenthesis
     if (is.na(ztot)) return(NA_real_)
     round(((((ztot - 3.304039)/.6813927)*15)+100),0)         

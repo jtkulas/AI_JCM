@@ -4,10 +4,10 @@ username: stachowskiaa
 account: stachowskiaa
 server: connect.posit.cloud
 hostUrl: https://api.connect.posit.cloud/v1
-appId: 01a28a1f-b0c7-2de3-5765-1bb98b1968ce
+appId: 01a28a42-2066-92a6-5ff7-2b082d8c59fc
 appGuid:
 bundleId:
-url: https://connect.posit.cloud/stachowskiaa/content/01a28a1f-b0c7-2de3-5765-1bb98b1968ce
+url: https://connect.posit.cloud/stachowskiaa/content/01a28a42-2066-92a6-5ff7-2b082d8c59fc
 version: 1
 asMultiple: FALSE
 asStatic: FALSE
