@@ -8,7 +8,7 @@ theme-settings:
   page-layout: full
   barposition: top
   footer-left: "Made with [surveydown](https://surveydown.org)"
-  footer-right: '[<i class="bi bi-github"></i> Source Code](https://github.com/surveydown-dev/template_default)'
+  footer-right: '[<i class="bi bi-github"></i> Source Code](https://github.com/jtkulas/AI_JCM/tree/main/AI_Adopter_survey)'
 
 # Use this section to customize survey behavior and appearance
 survey-settings:
@@ -68,7 +68,7 @@ library(surveydown)
 
 This survey contains 21 candidate items for a new measure of Artificial Intelligence (AI) adopter "type" as well as some supplementary demographic information.  
 
-The items were informed from a qualitative study [@callari2025meaningful]. At the end of the survey you will be provided a personalized report from the 21--item scale, however, the final validated measure will most likely consist of fewer items (your responses will help us refine the 21--items).
+The items were informed from a qualitative study (Callari & Puppione, 2025). At the end of the survey you will be provided a personalized report from the 21--item scale, however, the final validated measure will most likely consist of fewer items (your responses will help us refine the 21--items).
 
 For all items, please indicate your level of agreement using the following rating scale:  
 
@@ -80,7 +80,7 @@ For all items, please indicate your level of agreement using the following ratin
 
 ::: {.callout-note}
 
-You may experience some lag upon page submissions -- this is due to the real--time capturing and calculation of your personal scores (to be presented to you upon completion of the survey)
+You may experience some **lag** upon page submissions -- this is due to the real--time capturing and calculation of your personal scores (to be presented to you upon completion of the survey)
 
 :::
 
@@ -625,6 +625,8 @@ sd_nav(page_next = "page3", label_next = "Feedback")
 
 --- page3
 
+Thank you very much for your responses! 
+
 @callari2025meaningful, using qualitative methods, proposed that there are 3 different AI adopter "types": 
 
 + **Efficiency--Seekers**: view AI as a task--assistance tool
@@ -633,23 +635,23 @@ sd_nav(page_next = "page3", label_next = "Feedback")
 
 Preliminary data analysis, however, suggests that perhaps "AI adopter type" is better conceptualized as a *continuum* rather than categorically distinct typologies. Your responses will help us further explore this key question (are there different *types* or is it more accurately conceptualized as a *continuum*).
 
-## Source reference
-
-::: {#refs}
-:::
-
---- end
-
-## End
-
-Thank you very much for your responses! 
-
 If you would like more information about this project, you may contact one of the primary investigators:
 
 + [Alicia Stachowski](mailto: stachowskia@uwstout.edu)
 + [William Luse](mailto: wluse@laverne.edu)
 + [John Kulas](mailto: jtkulas@ergreports.com)  
 + [Diego Figueiras](mailto: dfigueiras@ets.org)
+
+## Source reference
+
+::: {#refs}
+:::
+
+```{r}
+sd_nav(page_next = "end", label_next = "Your Responses")
+```
+
+--- end
 
 ## Your responses
 
@@ -678,9 +680,17 @@ shiny::plotOutput("score_plot")
 + Your Pragmatic Integrator AI--adopter type score is `r sd_output("PI_score", type = "value")`  
 + Your Collaborative Operator AI--adopter type score is `r sd_output("CO_score", type = "value")`
 
+Comparative to a preliminary normative sample of 124 (primarily college students; ***μ = 100, σ = 15***), your:  
+
++ Efficiency Seeking score is ***[`r sd_output("ES_z", type = "value")`]{style="color:#F1F;"}***  
++ Pragmatic Integrator score is ***[`r sd_output("PI_z", type = "value")`]{style="color:#F1F;"}***
++ Collaborative Operator score is ***[`r sd_output("CO_z", type = "value")`]{style="color:#F1F;"}***
+
+The pink vertical lines represent YOUR summary responses across 7 items.
+
 :::
 
-If you could forward the survey link to a few employed friends, it would help greatly:
+If you could forward the survey link to a few employed friends, please do so -- it is greatly appreciated:
 
 <div style="margin: 1rem 0; text-align: center;">
   <button id="copyLinkBtn" class="btn btn-primary">
@@ -690,7 +700,7 @@ If you could forward the survey link to a few employed friends, it would help gr
 
 <script>
 document.getElementById("copyLinkBtn").addEventListener("click", function () {
-  const url = "https://stachowskiaa.shinyapps.io/AI_Adopter_survey/";   // ← change this to your real URL
+  const url = "https://stachowskiaa-ai-adopter-survey.share.connect.posit.cloud";   // ← change this to your real URL
   navigator.clipboard.writeText(url)
     .then(() => alert("Link copied!"))
     .catch(() => alert("Could not copy — please copy manually:\n" + url));

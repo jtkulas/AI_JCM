@@ -136,21 +136,43 @@ server <- function(input, output, session) {
     round(((((ztot - 3.304039)/.6813927)*15)+100),0)         
   })
   
+  ES_z <- sd_reactive("ES_z", {
+    if (!on_results_page()) return(NA_real_)
+    zES <- as.numeric(ES_score())  # Diego edit: added parenthesis
+    if (is.na(zES)) return(NA_real_)
+    round(((((zES - 3.682412)/.5434064)*15)+100),0)         
+  })
+  
+  PI_z <- sd_reactive("PI_z", {
+    if (!on_results_page()) return(NA_real_)
+    zPI <- as.numeric(PI_score())  # Diego edit: added parenthesis
+    if (is.na(zPI)) return(NA_real_)
+    round(((((zPI - 3.356682)/.9057051)*15)+100),0)         
+  })
+  
+  CO_z <- sd_reactive("CO_z", {
+    if (!on_results_page()) return(NA_real_)
+    zCO <- as.numeric(CO_score())  # Diego edit: added parenthesis
+    if (is.na(zCO)) return(NA_real_)
+    round(((((zCO - 2.872888)/.8503998)*15)+100),0)         
+  })
+  
+  library(ggridges)
+  library(ggplot2)
+  library(tidyr)
   
   norms <- read.csv("norms.csv")[,-1]
   norms$ES <- rowMeans(norms[1:7], na.rm=TRUE)  ## m=3.682412; s=.5434064
   norms$PI <- rowMeans(norms[8:14], na.rm=TRUE)  ## m=3.356682; s=.9057051
   norms$CO <- rowMeans(norms[15:21], na.rm=TRUE)  ## m=2.872888; s=.8503998
   norms$total <- rowMeans(norms[1:21], na.rm=TRUE)  ## m=3.304039; s=.6813927
-  
-  library(ggridges)
-  library(ggplot2)
+  normslong <- tidyr::gather(norms, component, rating, ES:CO, factor_key=TRUE)
   
 output$score_plot <- renderPlot({
   ggplot(norms, aes(x=total)) +
     geom_density(fill="#0b2f55", alpha = 0.5) +
-    geom_vline(xintercept = 2.75, linetype = "dotted", color="darkgray") +
-    geom_vline(xintercept = 4.25, linetype = "dotted", color="darkgray") + 
+    geom_vline(xintercept = 2.5, linetype = "dotted", color="darkgray") +
+    geom_vline(xintercept = 3.5, linetype = "dotted", color="darkgray") + 
     geom_vline(xintercept = as.numeric(total_score()), linetype = "solid", linewidth = 3, color="#F1F") +  # Diego edit: added parenthesis 
     scale_x_continuous(breaks=c(1.5, 2.5, 3.5, 4.5), labels = c("low", "below average", "above average", "high"), limits=c(1,6)) +
     labs(x="",y="") +
@@ -159,7 +181,6 @@ output$score_plot <- renderPlot({
       axis.text.y = element_blank(),
       axis.ticks.y = element_blank())
 })  
-  
   
   #Limit the number of choices to 2, and if more, provide an error message
   sd_stop_if( length(sd_value("race")) > 2 ~ "Please select no more than 2 options on the race/ethnic group question." )
