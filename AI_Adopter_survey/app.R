@@ -6,6 +6,7 @@
 
 # Load packages
 library(surveydown)
+library(dplyr)
 
 # Database setup --------------------------------------------------------------
 #
@@ -182,6 +183,180 @@ output$score_plot <- renderPlot({
       axis.ticks.y = element_blank())
 })  
   
+
+
+# -------------------------------------------------------
+# REACTIVE SCORE TILE VISUALIZATION
+# -------------------------------------------------------
+
+output$score_tiles <- renderPlot({
+  
+  # Retrieve standardized scores from existing reactives
+  scores <- c(
+    ES_z(),
+    PI_z(),
+    CO_z()
+  )
+  
+  # Do not display until all scores are available
+  req(all(is.finite(scores)))
+  
+  # Create data frame
+  tile_data <- data.frame(
+    dimension = c(
+      "Efficiency-Seeking",
+      "Pragmatic Integrator",
+      "Collaborative Optimizer"
+    ),
+    score = scores,
+    x = 1:3,
+    y = 1
+  )
+  
+  # Identify highest score
+  max_score <- max(tile_data$score)
+  
+  tile_data <- tile_data %>%
+    mutate(
+      highest = score == max_score,
+      
+      # Highlight highest dimension
+      fill_color = ifelse(
+        highest,
+        "#D5F3ED",  # Light teal
+        "#F1F3F5"   # Light gray
+      ),
+      
+      border_color = ifelse(
+        highest,
+        "#007F73",  # Dark teal
+        "#C9CED3"   # Gray
+      ),
+      
+      score_color = ifelse(
+        highest,
+        "#00695C",
+        "#333333"
+      ),
+      
+      label = ifelse(
+        highest,
+        "YOUR HIGHEST DIMENSION",
+        ""
+      )
+    )
+  
+  # -------------------------------------------------------
+  # CREATE PLOT
+  # -------------------------------------------------------
+  
+  ggplot(tile_data, aes(x = x, y = y)) +
+    
+    # Tile backgrounds
+    geom_tile(
+      aes(
+        fill = fill_color,
+        color = border_color
+      ),
+      width = 0.92,
+      height = 0.85,
+      linewidth = 1.5
+    ) +
+    
+    scale_fill_identity() +
+    scale_color_identity() +
+    
+    # Dimension names
+    geom_text(
+      aes(
+        y = 1.23,
+        label = dimension
+      ),
+      size = 4.2,
+      fontface = "bold",
+      color = "#263238"
+    ) +
+    
+    # Individual scores
+    geom_text(
+      aes(
+        y = 1.02,
+        label = score,
+        color = score_color
+      ),
+      size = 11,
+      fontface = "bold"
+    ) +
+    
+    # Highest dimension label
+    geom_text(
+      aes(
+        y = 0.78,
+        label = label
+      ),
+      size = 3.1,
+      fontface = "bold",
+      color = "#007F73"
+    ) +
+    
+    scale_color_identity() +
+    
+    # Plot boundaries
+    coord_cartesian(
+      xlim = c(0.45, 3.55),
+      ylim = c(0.50, 1.50),
+      expand = FALSE
+    ) +
+    
+    # Titles
+    labs(
+      title = "Your Individual Profile",
+      subtitle = "Your scores across three dimensions",
+      caption = "Standardized scores: Mean = 100, SD = 15"
+    ) +
+    
+    theme_void() +
+    
+    theme(
+      plot.title = element_text(
+        size = 19,
+        face = "bold",
+        color = "#263238",
+        hjust = 0.5,
+        margin = margin(b = 8)
+      ),
+      
+      plot.subtitle = element_text(
+        size = 11,
+        color = "#607D8B",
+        hjust = 0.5,
+        margin = margin(b = 20)
+      ),
+      
+      plot.caption = element_text(
+        size = 9,
+        color = "#757575",
+        hjust = 0.5,
+        margin = margin(t = 15)
+      ),
+      
+      plot.margin = margin(15, 15, 15, 15)
+    )
+  
+}, width = 1050, height = 360, res = 120)
+
+
+
+
+
+
+
+
+
+
+
+
+
   #Limit the number of choices to 2, and if more, provide an error message
   sd_stop_if( length(sd_value("race")) > 2 ~ "Please select no more than 2 options on the race/ethnic group question." )
 #  sd_stop_if( sd_value("age") < 18 | ( sd_value("age") > 101) ~ "Please enter a value between 18 and 100 for the age variable." )
