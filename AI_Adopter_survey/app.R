@@ -171,7 +171,7 @@ server <- function(input, output, session) {
   
 output$score_plot <- renderPlot({
   ggplot(norms, aes(x=total)) +
-    geom_density(fill="#0b2f55", alpha = 0.5) +
+    geom_density(fill="#D5F3ED", colour="#007F73", alpha = 0.5) +
     geom_vline(xintercept = 2.5, linetype = "dotted", color="darkgray") +
     geom_vline(xintercept = 3.5, linetype = "dotted", color="darkgray") + 
     geom_vline(xintercept = as.numeric(total_score()), linetype = "solid", linewidth = 3, color="#F1F") +  # Diego edit: added parenthesis 
@@ -241,7 +241,7 @@ output$score_tiles <- renderPlot({
       
       label = ifelse(
         highest,
-        "YOUR HIGHEST DIMENSION",
+        "Your AI Adopter Type",
         ""
       )
     )
@@ -272,7 +272,7 @@ output$score_tiles <- renderPlot({
         y = 1.23,
         label = dimension
       ),
-      size = 4.2,
+      size = 3,
       fontface = "bold",
       color = "#263238"
     ) +
@@ -310,8 +310,8 @@ output$score_tiles <- renderPlot({
     
     # Titles
     labs(
-      title = "Your Individual Profile",
-      subtitle = "Your scores across three dimensions",
+      title = "Your AI Adopter Type:",
+##      subtitle = "(across three dimensions)",
       caption = "Standardized scores: Mean = 100, SD = 15"
     ) +
     
@@ -343,7 +343,7 @@ output$score_tiles <- renderPlot({
       plot.margin = margin(15, 15, 15, 15)
     )
   
-}, width = 1050, height = 360, res = 120)
+}, res = 120)
 
 
 

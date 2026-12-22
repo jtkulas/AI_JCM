@@ -10,7 +10,6 @@ theme-settings:
   footer-right: '[<i class="bi bi-github"></i> Source Code](https://github.com/jtkulas/AI_JCM/tree/main/AI_Adopter_survey)'
 
 survey-settings:
-  mode: database
   show-previous: no
   use-cookies: no
   auto-scroll: yes
